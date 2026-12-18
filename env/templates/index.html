@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ app_name }}</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .dashboard-card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 480px;
+            border-radius: 16px;
+            padding: 35px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+        .badge {
+            display: inline-block;
+            background: #e6fffa;
+            color: #047857;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+        }
+        h1 {
+            color: #1f2937;
+            font-size: 24px;
+            margin-bottom: 6px;
+        }
+        .subtitle {
+            color: #6b7280;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        .alert {
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+        .alert.success {
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #34d399;
+        }
+        .alert.error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #f87171;
+        }
+        .stats-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        .stats-number {
+            font-size: 32px;
+            font-weight: 800;
+            color: #5a67d8;
+        }
+        .stats-label {
+            color: #475569;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        form {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+        .input-group {
+            margin-bottom: 12px;
+        }
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 4px;
+        }
+        input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        .btn {
+            display: block;
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 15px;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        .btn-secondary {
+            background: #f1f5f9;
+            color: #334155;
+            margin-top: 10px;
+            font-size: 13px;
+            padding: 10px;
+        }
+        .user-list {
+            text-align: left;
+            background: #f8fafc;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            font-size: 13px;
+            color: #334155;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-card">
+        <span class="badge">● API SERVER RUNNING</span>
+        <h1>{{ app_name }}</h1>
+        <p class="subtitle">New User Register</p>
+
+        <!-- Success ya Error Message yahan show hoga -->
+        {% if message %}
+            <div class="alert {{ msg_type }}">{{ message }}</div>
+        {% endif %}
+
+        <div class="stats-box">
+            <div class="stats-number">{{ total_users }}</div>
+            <div class="stats-label">Total Registered Users</div>
+        </div>
+
+        <!-- Register Form -->
+        <form action="/register-ui" method="post">
+            <div class="input-group">
+                <label>Username</label>
+                <input type="text" name="username" minlength="3" maxlength="20" placeholder="Apna username likhein..." required>
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" name="password" minlength="6" maxlength="50" placeholder="Kam az kam 6 huroof..." required>
+            </div>
+            <button type="submit" class="btn">User Register</button>
+        </form>
+
+        <!-- Registered Users ke Naam -->
+        {% if users %}
+        <div class="user-list">
+            <strong>Registered Users:</strong>
+            {% for u in users %}
+                <span>{{ u.username }}{% if not loop.last %}, {% endif %}</span>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <a href="/docs" class="btn btn-secondary">Open API Docs (/docs) →</a>
+    </div>
+</body>
+</html>

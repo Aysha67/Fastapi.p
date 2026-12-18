@@ -1,0 +1,17 @@
+# Virtual environment
+env/
+venv/
+.venv/
+
+# Secret environment variables
+.env
+
+# Database & log files
+*.db
+*.db-wal
+*.db-shm
+*.log
+
+# Python cache files
+__pycache__/
+*.pyc
